@@ -1,0 +1,26 @@
+# Clean Code Analyzer Ruleset Standar (Clean Code + PEP 8)
+ruleset "StandarCleanCode" {
+    # Aktivasi kategori aturan
+    use meaningful_names severity warning;
+    use small_functions severity warning;
+    use no_empty_except severity error;
+    use clean_lines severity info;
+
+    # Aturan penamaan (PEP 8)
+    naming function must_be snake_case severity error;
+    naming class must_be PascalCase severity error;
+    naming variable must_be snake_case severity warning;
+    naming constant must_be UPPER_SNAKE_CASE severity warning;
+
+    # Batasan kuantitatif (Clean Code)
+    limit function_lines max 20 severity warning;
+    limit function_params max 3 severity warning;
+    limit nesting_depth max 3 severity warning;
+    limit line_length max 88 severity info;
+    limit name_length min 3 severity warning;
+
+    # Larangan praktik buruk (Code Smell)
+    forbid empty_except severity error;
+    forbid magic_number severity info;
+    forbid single_char_name severity warning;
+}
