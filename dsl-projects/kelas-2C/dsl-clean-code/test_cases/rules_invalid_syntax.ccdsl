@@ -1,17 +1,17 @@
 # Test Case: Invalid Syntax (.ccdsl)
 # Tujuan: Menguji penolakan oleh parser Lark (grammar.lark) saat sintaks DSL salah.
 
-ruleset "invalid_syntax_demo" {
+ruleset "InvalidSyntaxDemo" {
     # 1. Hilang titik koma (;) di akhir statement
-    use "clean_code"
+    use meaningful_names severity warning
 
-    # 2. Hilang kata kunci 'is' pada aturan naming
-    naming function snake_case;
+    # 2. Hilang kata kunci 'must_be' pada aturan naming
+    naming function snake_case severity error;
 
-    # 3. Hilang nilai angka setelah '=' pada aturan limit
-    limit max_parameters = ;
+    # 3. Hilang nilai angka setelah 'max' pada aturan limit
+    limit function_params max severity warning;
 
-    # 4. Hilang target pola pada aturan forbid
-    forbid;
+    # 4. Hilang target item pada aturan forbid
+    forbid severity error;
 
 # 5. Hilang kurung kurawal penutup '}' untuk blok ruleset
