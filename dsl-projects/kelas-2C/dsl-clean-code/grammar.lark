@@ -1,6 +1,6 @@
-# Clean Code Analyzer DSL
+// Clean Code Analyzer DSL
 
-# Grammar untuk mendefinisikan aturan validasi Clean Code (berdasarkan Robert C. Martin & PEP 8)
+// Grammar untuk mendefinisikan aturan validasi Clean Code (berdasarkan Robert C. Martin & PEP 8)
 
 start: ruleset
 
