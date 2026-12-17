@@ -1,0 +1,45 @@
+# Clean Code Analyzer DSL
+
+# Grammar untuk mendefinisikan aturan validasi Clean Code (berdasarkan Robert C. Martin & PEP 8)
+
+start: ruleset
+
+ruleset: "ruleset" ESCAPED_STRING "{" rule* "}"
+
+rule: rule_enabled
+    | rule_naming
+    | rule_limit
+    | rule_flag
+
+rule_enabled: "use" RULE_NAME "severity" SEVERITY ";"
+
+rule_naming: "naming" TARGET_KIND "must_be" NAMING_STYLE ["severity" SEVERITY] ";"
+
+rule_limit: "limit" MAX_METRIC "max" INT ["severity" SEVERITY] ";"
+          | "limit" MIN_METRIC "min" INT ["severity" SEVERITY] ";"
+
+rule_flag: "forbid" FORBID_ITEM ["severity" SEVERITY] ";"
+
+RULE_NAME: "meaningful_names"
+         | "small_functions"
+         | "no_empty_except"
+         | "clean_lines"
+
+TARGET_KIND: "function" | "class" | "variable" | "constant"
+
+NAMING_STYLE: "snake_case" | "PascalCase" | "UPPER_SNAKE_CASE" | "camelCase"
+
+MAX_METRIC: "function_lines" | "function_params" | "nesting_depth" | "line_length"
+MIN_METRIC: "name_length"
+
+FORBID_ITEM: "empty_except" | "magic_number" | "single_char_name"
+
+SEVERITY: "error" | "warning" | "info"
+
+%import common.ESCAPED_STRING
+%import common.INT
+%import common.WS
+%import common.SH_COMMENT
+
+%ignore WS
+%ignore SH_COMMENT
