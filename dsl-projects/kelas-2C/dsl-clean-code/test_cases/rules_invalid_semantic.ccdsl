@@ -1,0 +1,28 @@
+# Test Case: Invalid Semantic (.ccdsl)
+# Tujuan: Sintaks valid (lolos grammar.lark), tetapi melanggar aturan semantik di main.py.
+
+ruleset "" {
+    # 1. Nama ruleset kosong (melanggar validasi nama ruleset)
+
+    # 2. Duplikasi aturan 'use'
+    use meaningful_names severity warning;
+    use meaningful_names severity error;
+
+    # 3. Duplikasi aturan 'naming' pada target yang sama
+    naming function must_be snake_case severity error;
+    naming function must_be camelCase severity warning;
+
+    # 4. Duplikasi aturan 'limit' pada metrik yang sama
+    limit function_params max 3 severity warning;
+    limit function_params max 5 severity error;
+
+    # 5. Nilai limit tidak valid (<= 0)
+    limit function_lines max 0 severity warning;
+
+    # 6. Nilai line_length di bawah batas wajar (< 20)
+    limit line_length max 10 severity info;
+
+    # 7. Duplikasi aturan 'forbid' pada item yang sama
+    forbid empty_except severity error;
+    forbid empty_except severity warning;
+}
